@@ -32,6 +32,10 @@ void mat_hadamard(const Matrix *a,const Matrix *b,Matrix *dst);
 void column_sum(const Matrix *a,Matrix *b);
 void scaler_mult(const Matrix *a,Matrix *b,double scaler);
 void mat_update(const Matrix *deriv_mat,Matrix *mat,double lr);
+int mat_arg_max(const Matrix *a,int r);
+double tanh_val(double z);
+double tanh_deriv(double z);
+void mat_update_momentum(const Matrix *grad,Matrix *prev_update,Matrix *param,double lr,double momentum);
 
 
 

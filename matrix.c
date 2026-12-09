@@ -101,6 +101,13 @@ void mat_print(const Matrix *m) {
     }
 }
 
+double tanh_val(double z){
+    return tanh(z);
+}
+
+double tanh_deriv(double a){
+    return (1-(a*a));
+}
 double sigmod_val(double x){
     if(x>=0.0){
         return 1/(1+exp(-x));
@@ -194,5 +201,34 @@ void mat_update(const Matrix *deriv_mat,Matrix *mat,double lr){
     int total = mat->rows*mat->cols;
     for(int i =0;i<total;i++){
         mat->data[i] -= lr*(deriv_mat->data[i]);
+    }
+}
+int mat_arg_max(const Matrix *a, int r) {
+    if (!a || r < 0 || r >= a->rows || a->cols <= 0) {
+        printf("Invalid arguments to mat_arg_max\n");
+        exit(EXIT_FAILURE);
+    }
+    int best_col = 0;
+    double max_val = a->data[r * a->cols + 0];
+    for (int i = 1; i < a->cols; i++) {
+        double v = a->data[r * a->cols + i];
+        if (v > max_val) {
+            max_val = v;
+            best_col = i;
+        }
+    }
+    return best_col;
+}
+
+void mat_update_momentum(const Matrix *grad,Matrix *prev_update,Matrix *param,double lr,double momentum){
+    if(!grad||!prev_update||!param||grad->rows!=param->rows||grad->cols!=param->cols||prev_update->rows!=param->rows||prev_update->cols!=param->cols){
+        printf("Dim Mismatch in mat_update_momentum");
+        exit(EXIT_FAILURE);
+    }
+    int total = param->rows*param->cols;
+    for(int i =0;i<total;i++){
+        double u = lr*(grad->data[i])+momentum*(prev_update->data[i]);
+        prev_update->data[i] = u;
+        param->data[i] -= u;
     }
 }
